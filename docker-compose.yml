@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRESS_USER: nimc_user
+      POSTGRESS_PASSWORD: nimc_password
+      POSTGRESS_DB: nimc_db
+    volumes:
+      - ./database/db-init.sql:/docker-entrypoing-initdb.d/init.sql
+    ports:
+     - "5432:5432"
+  backend:
+    build: ./backend
+    environment:
+        POSTGRESS_USER: nimc_user
+        POSTGRESS_PASSWORD: nimc_password
+        POSTGRESS_DB: nimc_db
+        POSTGRESS_HOST: db
+    ports:
+      - "5000:5000"
+    depends_on:
+     - db
+  fronend:
+    build: ./fronend
+    ports:
+      - "4000:3000"
+    environment:
+      REACT_APP_API_URL=http://localhost:5000
+    depends_on:
+      - backend
