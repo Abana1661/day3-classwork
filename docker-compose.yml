@@ -20,11 +20,11 @@ services:
       - "5000:5000"
     depends_on:
      - db
-  fronend:
-    build: ./fronend
+  frontend:
+    build: ./frontend
     ports:
       - "4000:3000"
     environment:
-      REACT_APP_API_URL=http://localhost:5000
+      REACT_APP_API_URL: http://localhost:5000
     depends_on:
       - backend
